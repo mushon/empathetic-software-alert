@@ -38,18 +38,20 @@ const alertConfigs = {
 class AlertSound {
     constructor() {
         this.audioContext = null;
-        this.initAudio();
     }
 
     initAudio() {
-        try {
-            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        } catch (e) {
-            console.log('Web Audio API not supported');
+        if (!this.audioContext) {
+            try {
+                this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Web Audio API not supported');
+            }
         }
     }
 
     play(frequency, duration) {
+        this.initAudio(); // Initialize lazily on first use
         if (!this.audioContext) return;
 
         const oscillator = this.audioContext.createOscillator();
@@ -163,10 +165,11 @@ class AlertManager {
         // Reset and update modal classes
         this.modal.className = 'alert-modal ' + type;
 
-        // Reset progress bar animation
-        this.progressBar.style.animation = 'none';
-        this.progressBar.offsetHeight; // Trigger reflow
-        this.progressBar.style.animation = `progressBar ${config.duration}ms linear`;
+        // Reset progress bar animation using CSS class toggle
+        this.progressBar.classList.remove('active');
+        void this.progressBar.offsetWidth; // Force reflow
+        this.progressBar.classList.add('active');
+        this.progressBar.style.animationDuration = `${config.duration}ms`;
 
         // Show overlay
         this.overlay.classList.add('active');

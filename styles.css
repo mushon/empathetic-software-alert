@@ -231,6 +231,9 @@ h1 {
     height: 100%;
     width: 100%;
     background: currentColor;
+}
+
+.alert-progress-bar.active {
     animation: progressBar 5s linear;
 }
 

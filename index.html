@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empathetic Software Alert</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Expressive Alert Messages</h1>
+        <p class="subtitle">Click a button to see empathetic alerts with animations, sounds, and custom styling</p>
+        
+        <div class="button-grid">
+            <button class="alert-button yellow-button" data-alert-type="yellow">
+                <span class="button-icon">⚠️</span>
+                <span class="button-text">Yellow Alert</span>
+            </button>
+            
+            <button class="alert-button red-button" data-alert-type="red">
+                <span class="button-icon">🚨</span>
+                <span class="button-text">Red Alert</span>
+            </button>
+            
+            <button class="alert-button blue-button" data-alert-type="blue">
+                <span class="button-icon">ℹ️</span>
+                <span class="button-text">Blue Alert</span>
+            </button>
+            
+            <button class="alert-button green-button" data-alert-type="green">
+                <span class="button-icon">✅</span>
+                <span class="button-text">Green Alert</span>
+            </button>
+        </div>
+
+        <div class="customization-guide">
+            <h2>Customization Guide</h2>
+            <div class="guide-content">
+                <h3>How to Customize Alerts</h3>
+                <ol>
+                    <li><strong>Text:</strong> Edit the <code>alertConfigs</code> object in <code>script.js</code> to change titles and messages</li>
+                    <li><strong>Colors:</strong> Modify CSS variables in <code>styles.css</code> for each alert type (e.g., <code>--yellow-primary</code>)</li>
+                    <li><strong>Animations:</strong> Adjust animation properties in CSS or add new keyframes</li>
+                    <li><strong>Sounds:</strong> Replace audio files or add new ones in the <code>sounds</code> object</li>
+                    <li><strong>Duration:</strong> Change the <code>duration</code> value in alert configs (in milliseconds)</li>
+                    <li><strong>Icons:</strong> Replace emoji icons in HTML or use custom images/SVGs</li>
+                </ol>
+                
+                <h3>Alert Configuration Structure</h3>
+                <pre><code>{
+  title: "Alert Title",
+  message: "Your message here",
+  icon: "🎨",
+  duration: 5000,
+  sound: true
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alert-overlay" class="alert-overlay">
+        <div id="alert-modal" class="alert-modal">
+            <button class="close-button" id="close-alert">×</button>
+            <div class="alert-icon" id="alert-icon"></div>
+            <h2 class="alert-title" id="alert-title"></h2>
+            <p class="alert-message" id="alert-message"></p>
+            <div class="alert-progress">
+                <div class="alert-progress-bar" id="alert-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
